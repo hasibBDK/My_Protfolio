@@ -26,7 +26,7 @@ const Landing = () => {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="relative z-10 max-w-5xl w-full grid md:grid-cols-2 gap-12 items-start"
+        className="relative z-10 max-w-5xl w-full grid md:grid-cols-2 gap-6 items-start"
       >
         {/* Left Side */}
         <div className="text-center md:text-left">
@@ -39,19 +39,19 @@ const Landing = () => {
 
           <motion.h1
             variants={fadeUp}
-            className="text-2xl md:text-5xl font-bold text-white mb-4 whitespace-nowrap"
+            className="text-xl md:text-3xl font-bold text-white mb-4 whitespace-nowrap"
           >
             Hey, I'm {profile.name}
           </motion.h1>
 
-          <motion.h2
+          <motion.p
             variants={fadeUp}
-            className="text-lg md:text-xl bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-6"
+            className="text-lg bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-6"
           >
             {profile.title}
-          </motion.h2>
+          </motion.p>
 
-          {/* Social Links */}
+          {/* Social Links + Download CV */}
           <motion.div
             variants={fadeUp}
             className="flex items-center justify-center md:justify-start gap-5 mb-8"
@@ -82,32 +82,26 @@ const Landing = () => {
             >
               <FaFacebook />
             </a>
+
+            <a
+              href={profile.resume}
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 text-white text-sm font-medium hover:opacity-90 transition-opacity"
+            >
+              <FaDownload />
+              Download CV
+            </a>
           </motion.div>
 
-          {/* Resume Button */}
-          <motion.a
-            variants={fadeUp}
-            href={profile.resume}
-            download
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 text-white text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            <FaDownload />
-            Download CV
-          </motion.a>
-
-          {/* Contact Info */}
+          {/* Location */}
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-500"
+            className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-500"
           >
             <span className="flex items-center gap-1.5">
               <FaMapMarkerAlt className="text-xs" />
               {profile.location}
             </span>
-
-            <span>{profile.email}</span>
-
-            <span>{profile.phone}</span>
           </motion.div>
         </div>
 
@@ -116,7 +110,7 @@ const Landing = () => {
           variants={fadeUp}
           className="flex justify-center md:justify-end"
         >
-          <div className="w-56 h-56 md:w-72 md:h-72 aspect-square rounded-3xl overflow-hidden border border-white/10">
+          <div className="w-56 h-56 md:w-72 md:h-72 aspect-square rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-purple-500/20">
             <img
               src={myImage}
               alt={profile.name}

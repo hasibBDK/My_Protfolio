@@ -4,7 +4,7 @@ export const education = [
     location: "Khulna, Bangladesh",
     institution: "Khulna University",
     degree: "BSc in Computer Science & Engineering",
-    duration: "2019 - 2025",
+    duration: "2023 - 2026",
     grade: "Grade: 3.55 out of 4.00",
     link: "https://ku.ac.bd", // tomar actual university URL bosao
   },
@@ -22,6 +22,6 @@ export const education = [
     institution: "Nichahara SK High School",
     degree: "Secondary School Certificate",
     duration: "2014 - 2019",
-    grade: "Grade: 4.78 out of 5.00",
+    grade: "Grade: 5.00 out of 5.00",
   },
 ];
