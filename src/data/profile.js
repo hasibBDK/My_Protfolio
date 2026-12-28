@@ -7,5 +7,7 @@ export const profile = {
   github: "https://github.com/hasibBDK",
   resume: "/resume.pdf", 
   photo: "USER_PHOTO", 
+  email: "hasibur220227@ku.ac.bd",
+  whatsapp: "+880 1791690434",
   
 };

@@ -1,5 +1,5 @@
 import coffeeImg from "../assets/images/coffee_project.png";
-import newsImg from "../assets/images/news.png";
+import campusimage from "../assets/images/campusNest.jpg";
 
 export const projects = [
   {
@@ -13,11 +13,11 @@ export const projects = [
   },
   {
     id: 2,
-    name: "Updated News Website",
-    description: "A frontend-focused news platform with user authentication, allowing users to sign up, log in, and browse categorized news content.",
-    image: newsImg,
-    tech: ["React", "Firebase Auth", "Tailwind CSS"],
-    liveLink: "https://dragon-news-292a7.web.app",
-    githubLink: "https://github.com/hasibBDK/Dragon_news",
+    name: "Campus Nest",
+    description: "A full-stack application for a university campus community, featuring discussion forums, event management, and resource sharing.",
+    image: campusimage,
+    tech: ["MongoDB", "Express", "React", "Node.js"],
+    liveLink: "https://cseku-26-wpl-smart-mess-rental-mana.vercel.app/",
+    githubLink: "https://github.com/hasibBDK/cseku_26_wpl_Smart-Mess-Rental-Management",
   },
 ];
