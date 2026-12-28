@@ -37,7 +37,7 @@ const Contact = () => {
       }));
     }
 
-    // Hide success message when user starts typing again
+    // Hide the message when user starts typing again
     if (submitted) {
       setSubmitted(false);
     }
@@ -72,13 +72,18 @@ const Contact = () => {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      setSubmitted(true);
+      // Open the visitor's email app with the message ready to send
+      const subject = encodeURIComponent(
+        `Portfolio message from ${form.name.trim()}`
+      );
+      const body = encodeURIComponent(
+        `${form.message.trim()}\n\nFrom: ${form.name.trim()}\nEmail: ${form.email.trim()}`.replace(/\r?\n/g, "\r\n")
+      );
 
-      setForm({
-        name: "",
-        email: "",
-        message: "",
-      });
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+
+      // Keep the form filled in, in case no email app opens
+      setSubmitted(true);
     }
   };
 
@@ -268,14 +273,15 @@ const Contact = () => {
               Send Message
             </motion.button>
 
-            {/* Success Message */}
+            {/* Next step message */}
             {submitted && (
               <motion.p
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="text-green-400 text-sm text-center"
               >
-                Message sent successfully!
+                Your email app should open now. Press send there to finish. If
+                it doesn't open, email me at {profile.email}
               </motion.p>
             )}
           </motion.form>
